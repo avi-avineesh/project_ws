@@ -1,0 +1,44 @@
+# ============================================================
+# ros2_control controller configuration
+# ROS 2 Jazzy + Gazebo Harmonic
+# ============================================================
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    # --- Broadcaster: publishes all joint states ---
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # --- Steering knuckles: position controllers ---
+    left_steering_controller:
+      type: position_controllers/JointGroupPositionController
+
+    right_steering_controller:
+      type: position_controllers/JointGroupPositionController
+
+    # --- Drive wheels: velocity controllers ---
+    drive_wheel_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+
+# ---- Per-controller parameters --------------------------------
+
+left_steering_controller:
+  ros__parameters:
+    joints:
+      - leftfrontknuckle
+
+right_steering_controller:
+  ros__parameters:
+    joints:
+      - rightfrontknuckle
+
+drive_wheel_controller:
+  ros__parameters:
+    joints:
+      - leftrear
+      - rightrear
+      - leftfront
+      - rightfront
