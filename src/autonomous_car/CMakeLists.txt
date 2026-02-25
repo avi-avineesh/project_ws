@@ -7,14 +7,13 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 
-# Install Python scripts directly (no Python package folder needed)
 install(PROGRAMS
   scripts/ackermann_steering.py
-  scripts/aeb_node.py
+  scripts/spawn_car.py
+  scripts/spawn_car_ns.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
-# Install all resource directories
 install(DIRECTORY
   urdf
   meshes

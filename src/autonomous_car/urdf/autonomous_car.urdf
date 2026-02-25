@@ -468,7 +468,7 @@
   <!-- TF-LUNA LiDAR — 1D Ray Sensor (Gazebo Harmonic)             -->
   <!-- ============================================================ -->
   <gazebo reference="lidar_link">
-    <sensor name="tf_luna_lidar" type="ray">
+    <sensor name="tf_luna_lidar" type="gpu_lidar">
       <pose>0 0 0 0 0 0</pose>
       <always_on>true</always_on>
       <visualize>true</visualize>
@@ -531,7 +531,7 @@
   <!-- VL53L0X LEFT ToF — Short-range obstacle (Gazebo Harmonic)   -->
   <!-- ============================================================ -->
   <gazebo reference="tofL_link">
-    <sensor name="tof_left" type="ray">
+    <sensor name="tof_left" type="gpu_lidar">
       <pose>0 0 0 0 0 0</pose>
       <always_on>true</always_on>
       <update_rate>10</update_rate>
@@ -563,7 +563,7 @@
   <!-- VL53L0X RIGHT ToF — Short-range obstacle (Gazebo Harmonic)  -->
   <!-- ============================================================ -->
   <gazebo reference="tofR_link">
-    <sensor name="tof_right" type="ray">
+    <sensor name="tof_right" type="gpu_lidar">
       <pose>0 0 0 0 0 0</pose>
       <always_on>true</always_on>
       <update_rate>10</update_rate>
