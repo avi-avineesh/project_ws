@@ -9,8 +9,19 @@ find_package(ament_cmake REQUIRED)
 
 install(PROGRAMS
   scripts/ackermann_steering.py
+  RENAME ackermann_steering
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(PROGRAMS
   scripts/spawn_car.py
+  RENAME spawn_car
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(PROGRAMS
   scripts/spawn_car_ns.py
+  RENAME spawn_car_ns
   DESTINATION lib/${PROJECT_NAME}
 )
 

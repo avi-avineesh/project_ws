@@ -1,0 +1,550 @@
+<?xml version="1.0" ?>
+<!--
+  lka_world v5 — Triangle fix: z-layered surfaces, N=12 corner segs
+  LKA circuit centre (4.5,7.5), straights=6m, R=1.5m, wave on top
+  Spawn: x=4.5 y=3.0 z=0.15 yaw=0
+-->
+<sdf version="1.9">
+  <world name="lka_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system"           name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"     name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system"           name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system"           name="gz::sim::systems::Contact"/>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground_plane"><static>true</static><link name="link">
+      <collision name="col"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        <material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.55 0.35 0.15 1</diffuse></material></visual>
+    </link></model>
+
+    <!-- AEB TRACK -->
+    <model name="aeb_road"><static>true</static><pose>2.5 -1.25 0.001 0 0 0</pose><link name="link">
+      <collision name="col"><geometry><box><size>5.0 0.4987 0.002</size></box></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>5.0 0.4987 0.002</size></box></geometry>
+        <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
+    </link></model>
+    <model name="aeb_right"><static>true</static><pose>2.5 -1.4993 0.003 0 0 0</pose><link name="link">
+      <visual name="vis"><geometry><box><size>5.0 0.035 0.002</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="aeb_left"><static>true</static><pose>2.5 -1.0007 0.003 0 0 0</pose><link name="link">
+      <visual name="vis"><geometry><box><size>5.0 0.035 0.002</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="aeb_label"><static>true</static><pose>0.05 -1.25 0.05 0 0 0</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.05 0.4 0.08</size></box></geometry>
+        <material><ambient>0.9 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="obstacle"><static>true</static><pose>5.0 -1.25 0.15 0 0 0</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.12 0.4987 0.30</size></box></geometry></collision>
+      <visual name="vis"><geometry><box><size>0.12 0.4987 0.30</size></box></geometry>
+        <material><ambient>0.9 0.3 0 1</ambient><diffuse>1 0.4 0 1</diffuse></material></visual></link></model>
+
+    <!-- ACC TRACK -->
+    <model name="acc_road"><static>true</static><pose>5.0 1.25 0.001 0 0 0</pose><link name="link">
+      <collision name="col"><geometry><box><size>10.0 0.4987 0.002</size></box></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>10.0 0.4987 0.002</size></box></geometry>
+        <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
+    </link></model>
+    <model name="acc_right"><static>true</static><pose>5.0 1.0007 0.003 0 0 0</pose><link name="link">
+      <visual name="vis"><geometry><box><size>10.0 0.035 0.002</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="acc_left"><static>true</static><pose>5.0 1.4993 0.003 0 0 0</pose><link name="link">
+      <visual name="vis"><geometry><box><size>10.0 0.035 0.002</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="acc_label"><static>true</static><pose>0.05 1.25 0.05 0 0 0</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.05 0.4 0.08</size></box></geometry>
+        <material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="lead_vehicle"><pose>4.3 1.25 0.06 0 0 0</pose>
+      <link name="chassis">
+        <inertial><mass>2.0</mass><inertia><ixx>0.068</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.12</iyy><iyz>0</iyz><izz>0.15</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.25 0.20 0.10</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 0.20 0.10</size></box></geometry>
+          <material><ambient>0.1 0.2 0.9 1</ambient><diffuse>0.2 0.3 1.0 1</diffuse></material></visual>
+      </link>
+      <link name="left_wheel"><pose>0.0 0.12 -0.03 -1.5708 0 0</pose>
+        <inertial><mass>0.1</mass><inertia><ixx>1.45e-4</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1.45e-4</iyy><iyz>0</iyz><izz>2.5e-4</izz></inertia></inertial>
+        <collision name="col"><geometry><cylinder><radius>0.03</radius><length>0.02</length></cylinder></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="vis"><geometry><cylinder><radius>0.03</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual></link>
+      <link name="right_wheel"><pose>0.0 -0.12 -0.03 -1.5708 0 0</pose>
+        <inertial><mass>0.1</mass><inertia><ixx>1.45e-4</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1.45e-4</iyy><iyz>0</iyz><izz>2.5e-4</izz></inertia></inertial>
+        <collision name="col"><geometry><cylinder><radius>0.03</radius><length>0.02</length></cylinder></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="vis"><geometry><cylinder><radius>0.03</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual></link>
+      <joint name="left_wheel_joint" type="revolute"><parent>chassis</parent><child>left_wheel</child>
+        <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <joint name="right_wheel_joint" type="revolute"><parent>chassis</parent><child>right_wheel</child>
+        <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+        <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint>
+        <wheel_separation>0.24</wheel_separation><wheel_radius>0.03</wheel_radius>
+        <max_linear_acceleration>0.3</max_linear_acceleration>
+        <topic>/lead_vehicle/cmd_vel</topic><odom_topic>/lead_vehicle/odom</odom_topic>
+        <frame_id>lead_vehicle/odom</frame_id><child_frame_id>lead_vehicle/base_link</child_frame_id>
+      </plugin>
+    </model>
+
+    <!-- LKA CIRCUIT -->
+    <model name="lka_rd_bot"><static>true</static><pose>4.50000 3.00000 0.0 0 0 0.000000</pose><link name="link">
+      <collision name="col"><geometry><box><size>6.00000 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>6.00000 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_lft"><static>true</static><pose>0.00000 7.50000 0.0 0 0 1.570796</pose><link name="link">
+      <collision name="col"><geometry><box><size>6.00000 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>6.00000 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_rgt"><static>true</static><pose>9.00000 7.50000 0.0 0 0 1.570796</pose><link name="link">
+      <collision name="col"><geometry><box><size>6.00000 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>6.00000 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top0"><static>true</static><pose>1.75000 12.03827 0.0 0 0 0.140490</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top1"><static>true</static><pose>2.25000 12.09239 0.0 0 0 0.058512</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top2"><static>true</static><pose>2.75000 12.09239 0.0 0 0 -0.058512</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top3"><static>true</static><pose>3.25000 12.03827 0.0 0 0 -0.140490</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top4"><static>true</static><pose>3.75000 11.96173 0.0 0 0 -0.140490</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top5"><static>true</static><pose>4.25000 11.90761 0.0 0 0 -0.058512</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top6"><static>true</static><pose>4.75000 11.90761 0.0 0 0 0.058512</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top7"><static>true</static><pose>5.25000 11.96173 0.0 0 0 0.140490</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top8"><static>true</static><pose>5.75000 12.03827 0.0 0 0 0.140490</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top9"><static>true</static><pose>6.25000 12.09239 0.0 0 0 0.058512</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top10"><static>true</static><pose>6.75000 12.09239 0.0 0 0 -0.058512</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51087 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_top11"><static>true</static><pose>7.25000 12.03827 0.0 0 0 -0.140490</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.51507 0.44000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL0"><static>true</static><pose>1.40190 3.00321 0.0008 0 0 3.076143</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL1"><static>true</static><pose>1.20736 3.02882 0.0008 0 0 2.945243</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL2"><static>true</static><pose>1.01784 3.07960 0.0008 0 0 2.814343</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL3"><static>true</static><pose>0.83657 3.15469 0.0008 0 0 2.683444</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL4"><static>true</static><pose>0.66664 3.25280 0.0008 0 0 2.552544</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL5"><static>true</static><pose>0.51098 3.37224 0.0008 0 0 2.421644</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL6"><static>true</static><pose>0.37224 3.51098 0.0008 0 0 2.290745</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL7"><static>true</static><pose>0.25280 3.66664 0.0008 0 0 2.159845</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL8"><static>true</static><pose>0.15469 3.83657 0.0008 0 0 2.028945</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL9"><static>true</static><pose>0.07960 4.01784 0.0008 0 0 1.898046</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL10"><static>true</static><pose>0.02882 4.20736 0.0008 0 0 1.767146</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BL11"><static>true</static><pose>0.00321 4.40190 0.0008 0 0 1.636246</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR0"><static>true</static><pose>7.59810 3.00321 0.0008 0 0 0.065450</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR1"><static>true</static><pose>7.79264 3.02882 0.0008 0 0 0.196350</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR2"><static>true</static><pose>7.98216 3.07960 0.0008 0 0 0.327249</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR3"><static>true</static><pose>8.16343 3.15469 0.0008 0 0 0.458149</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR4"><static>true</static><pose>8.33336 3.25280 0.0008 0 0 0.589049</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR5"><static>true</static><pose>8.48902 3.37224 0.0008 0 0 0.719948</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR6"><static>true</static><pose>8.62776 3.51098 0.0008 0 0 0.850848</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR7"><static>true</static><pose>8.74720 3.66664 0.0008 0 0 0.981748</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR8"><static>true</static><pose>8.84531 3.83657 0.0008 0 0 1.112647</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR9"><static>true</static><pose>8.92040 4.01784 0.0008 0 0 1.243547</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR10"><static>true</static><pose>8.97118 4.20736 0.0008 0 0 1.374447</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_BR11"><static>true</static><pose>8.99679 4.40190 0.0008 0 0 1.505346</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR0"><static>true</static><pose>8.99679 10.59810 0.0008 0 0 1.636246</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR1"><static>true</static><pose>8.97118 10.79264 0.0008 0 0 1.767146</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR2"><static>true</static><pose>8.92040 10.98216 0.0008 0 0 1.898046</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR3"><static>true</static><pose>8.84531 11.16343 0.0008 0 0 2.028945</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR4"><static>true</static><pose>8.74720 11.33336 0.0008 0 0 2.159845</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR5"><static>true</static><pose>8.62776 11.48902 0.0008 0 0 2.290745</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR6"><static>true</static><pose>8.48902 11.62776 0.0008 0 0 2.421644</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR7"><static>true</static><pose>8.33336 11.74720 0.0008 0 0 2.552544</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR8"><static>true</static><pose>8.16343 11.84531 0.0008 0 0 2.683444</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR9"><static>true</static><pose>7.98216 11.92040 0.0008 0 0 2.814343</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR10"><static>true</static><pose>7.79264 11.97118 0.0008 0 0 2.945243</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TR11"><static>true</static><pose>7.59810 11.99679 0.0008 0 0 3.076143</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL0"><static>true</static><pose>1.40190 11.99679 0.0008 0 0 -3.076143</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL1"><static>true</static><pose>1.20736 11.97118 0.0008 0 0 -2.945243</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL2"><static>true</static><pose>1.01784 11.92040 0.0008 0 0 -2.814343</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL3"><static>true</static><pose>0.83657 11.84531 0.0008 0 0 -2.683444</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL4"><static>true</static><pose>0.66664 11.74720 0.0008 0 0 -2.552544</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL5"><static>true</static><pose>0.51098 11.62776 0.0008 0 0 -2.421644</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL6"><static>true</static><pose>0.37224 11.48902 0.0008 0 0 -2.290745</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL7"><static>true</static><pose>0.25280 11.33336 0.0008 0 0 -2.159845</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL8"><static>true</static><pose>0.15469 11.16343 0.0008 0 0 -2.028945</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL9"><static>true</static><pose>0.07960 10.98216 0.0008 0 0 -1.898046</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL10"><static>true</static><pose>0.02882 10.79264 0.0008 0 0 -1.767146</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_rd_TL11"><static>true</static><pose>0.00321 10.59810 0.0008 0 0 -1.636246</pose><link name="link">
+      <collision name="col"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="vis"><geometry><box><size>0.20013 0.46000 0.002</size></box></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_bi"><static>true</static><pose>4.50000 3.22000 0.003 0 0 0.000000</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_bo"><static>true</static><pose>4.50000 2.78000 0.003 0 0 0.000000</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti"><static>true</static><pose>4.50000 11.78000 0.003 0 0 0.000000</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to"><static>true</static><pose>4.50000 12.22000 0.003 0 0 0.000000</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_li"><static>true</static><pose>0.22000 7.50000 0.003 0 0 1.570796</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_lo"><static>true</static><pose>-0.22000 7.50000 0.003 0 0 1.570796</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ri"><static>true</static><pose>8.78000 7.50000 0.003 0 0 1.570796</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ro"><static>true</static><pose>9.22000 7.50000 0.003 0 0 1.570796</pose><link name="link">
+      <visual name="vis"><geometry><box><size>6.00000 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti0"><static>true</static><pose>1.78081 11.82044 0.003 0 0 0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to0"><static>true</static><pose>1.71919 12.25610 0.003 0 0 0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti1"><static>true</static><pose>2.26287 11.87276 0.003 0 0 0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to1"><static>true</static><pose>2.23713 12.31201 0.003 0 0 0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti2"><static>true</static><pose>2.73713 11.87276 0.003 0 0 -0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to2"><static>true</static><pose>2.76287 12.31201 0.003 0 0 -0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti3"><static>true</static><pose>3.21919 11.82044 0.003 0 0 -0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to3"><static>true</static><pose>3.28081 12.25610 0.003 0 0 -0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti4"><static>true</static><pose>3.71919 11.74390 0.003 0 0 -0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to4"><static>true</static><pose>3.78081 12.17956 0.003 0 0 -0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti5"><static>true</static><pose>4.23713 11.68799 0.003 0 0 -0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to5"><static>true</static><pose>4.26287 12.12724 0.003 0 0 -0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti6"><static>true</static><pose>4.76287 11.68799 0.003 0 0 0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to6"><static>true</static><pose>4.73713 12.12724 0.003 0 0 0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti7"><static>true</static><pose>5.28081 11.74390 0.003 0 0 0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to7"><static>true</static><pose>5.21919 12.17956 0.003 0 0 0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti8"><static>true</static><pose>5.78081 11.82044 0.003 0 0 0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to8"><static>true</static><pose>5.71919 12.25610 0.003 0 0 0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti9"><static>true</static><pose>6.26287 11.87276 0.003 0 0 0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to9"><static>true</static><pose>6.23713 12.31201 0.003 0 0 0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti10"><static>true</static><pose>6.73713 11.87276 0.003 0 0 -0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to10"><static>true</static><pose>6.76287 12.31201 0.003 0 0 -0.058512</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51087 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_ti11"><static>true</static><pose>7.21919 11.82044 0.003 0 0 -0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lm_to11"><static>true</static><pose>7.28081 12.25610 0.003 0 0 -0.140490</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.51507 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL0"><static>true</static><pose>1.41628 3.22274 0.004 0 0 3.076143</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL0"><static>true</static><pose>1.38751 2.78368 0.004 0 0 3.076143</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL1"><static>true</static><pose>1.25028 3.24459 0.004 0 0 2.945243</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL1"><static>true</static><pose>1.16444 2.81305 0.004 0 0 2.945243</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL2"><static>true</static><pose>1.08856 3.28793 0.004 0 0 2.814343</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL2"><static>true</static><pose>0.94712 2.87128 0.004 0 0 2.814343</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL3"><static>true</static><pose>0.93387 3.35200 0.004 0 0 2.683444</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL3"><static>true</static><pose>0.73926 2.95738 0.004 0 0 2.683444</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL4"><static>true</static><pose>0.78887 3.43572 0.004 0 0 2.552544</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL4"><static>true</static><pose>0.54442 3.06987 0.004 0 0 2.552544</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL5"><static>true</static><pose>0.65604 3.53765 0.004 0 0 2.421644</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL5"><static>true</static><pose>0.36593 3.20684 0.004 0 0 2.421644</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL6"><static>true</static><pose>0.53765 3.65604 0.004 0 0 2.290745</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL6"><static>true</static><pose>0.20684 3.36593 0.004 0 0 2.290745</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL7"><static>true</static><pose>0.43572 3.78887 0.004 0 0 2.159845</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL7"><static>true</static><pose>0.06987 3.54442 0.004 0 0 2.159845</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL8"><static>true</static><pose>0.35200 3.93387 0.004 0 0 2.028945</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL8"><static>true</static><pose>-0.04262 3.73926 0.004 0 0 2.028945</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL9"><static>true</static><pose>0.28793 4.08856 0.004 0 0 1.898046</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL9"><static>true</static><pose>-0.12872 3.94712 0.004 0 0 1.898046</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL10"><static>true</static><pose>0.24459 4.25028 0.004 0 0 1.767146</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL10"><static>true</static><pose>-0.18695 4.16444 0.004 0 0 1.767146</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BL11"><static>true</static><pose>0.22274 4.41628 0.004 0 0 1.636246</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BL11"><static>true</static><pose>-0.21632 4.38751 0.004 0 0 1.636246</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR0"><static>true</static><pose>7.58372 3.22274 0.004 0 0 0.065450</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR0"><static>true</static><pose>7.61249 2.78368 0.004 0 0 0.065450</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR1"><static>true</static><pose>7.74972 3.24459 0.004 0 0 0.196350</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR1"><static>true</static><pose>7.83556 2.81305 0.004 0 0 0.196350</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR2"><static>true</static><pose>7.91144 3.28793 0.004 0 0 0.327249</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR2"><static>true</static><pose>8.05288 2.87128 0.004 0 0 0.327249</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR3"><static>true</static><pose>8.06613 3.35200 0.004 0 0 0.458149</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR3"><static>true</static><pose>8.26074 2.95738 0.004 0 0 0.458149</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR4"><static>true</static><pose>8.21113 3.43572 0.004 0 0 0.589049</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR4"><static>true</static><pose>8.45558 3.06987 0.004 0 0 0.589049</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR5"><static>true</static><pose>8.34396 3.53765 0.004 0 0 0.719948</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR5"><static>true</static><pose>8.63407 3.20684 0.004 0 0 0.719948</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR6"><static>true</static><pose>8.46235 3.65604 0.004 0 0 0.850848</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR6"><static>true</static><pose>8.79316 3.36593 0.004 0 0 0.850848</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR7"><static>true</static><pose>8.56428 3.78887 0.004 0 0 0.981748</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR7"><static>true</static><pose>8.93013 3.54442 0.004 0 0 0.981748</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR8"><static>true</static><pose>8.64800 3.93387 0.004 0 0 1.112647</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR8"><static>true</static><pose>9.04262 3.73926 0.004 0 0 1.112647</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR9"><static>true</static><pose>8.71207 4.08856 0.004 0 0 1.243547</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR9"><static>true</static><pose>9.12872 3.94712 0.004 0 0 1.243547</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR10"><static>true</static><pose>8.75541 4.25028 0.004 0 0 1.374447</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR10"><static>true</static><pose>9.18695 4.16444 0.004 0 0 1.374447</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_BR11"><static>true</static><pose>8.77726 4.41628 0.004 0 0 1.505346</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_BR11"><static>true</static><pose>9.21632 4.38751 0.004 0 0 1.505346</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR0"><static>true</static><pose>8.77726 10.58372 0.004 0 0 1.636246</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR0"><static>true</static><pose>9.21632 10.61249 0.004 0 0 1.636246</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR1"><static>true</static><pose>8.75541 10.74972 0.004 0 0 1.767146</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR1"><static>true</static><pose>9.18695 10.83556 0.004 0 0 1.767146</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR2"><static>true</static><pose>8.71207 10.91144 0.004 0 0 1.898046</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR2"><static>true</static><pose>9.12872 11.05288 0.004 0 0 1.898046</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR3"><static>true</static><pose>8.64800 11.06613 0.004 0 0 2.028945</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR3"><static>true</static><pose>9.04262 11.26074 0.004 0 0 2.028945</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR4"><static>true</static><pose>8.56428 11.21113 0.004 0 0 2.159845</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR4"><static>true</static><pose>8.93013 11.45558 0.004 0 0 2.159845</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR5"><static>true</static><pose>8.46235 11.34396 0.004 0 0 2.290745</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR5"><static>true</static><pose>8.79316 11.63407 0.004 0 0 2.290745</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR6"><static>true</static><pose>8.34396 11.46235 0.004 0 0 2.421644</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR6"><static>true</static><pose>8.63407 11.79316 0.004 0 0 2.421644</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR7"><static>true</static><pose>8.21113 11.56428 0.004 0 0 2.552544</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR7"><static>true</static><pose>8.45558 11.93013 0.004 0 0 2.552544</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR8"><static>true</static><pose>8.06613 11.64800 0.004 0 0 2.683444</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR8"><static>true</static><pose>8.26074 12.04262 0.004 0 0 2.683444</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR9"><static>true</static><pose>7.91144 11.71207 0.004 0 0 2.814343</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR9"><static>true</static><pose>8.05288 12.12872 0.004 0 0 2.814343</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR10"><static>true</static><pose>7.74972 11.75541 0.004 0 0 2.945243</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR10"><static>true</static><pose>7.83556 12.18695 0.004 0 0 2.945243</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TR11"><static>true</static><pose>7.58372 11.77726 0.004 0 0 3.076143</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TR11"><static>true</static><pose>7.61249 12.21632 0.004 0 0 3.076143</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL0"><static>true</static><pose>1.41628 11.77726 0.004 0 0 -3.076143</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL0"><static>true</static><pose>1.38751 12.21632 0.004 0 0 -3.076143</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL1"><static>true</static><pose>1.25028 11.75541 0.004 0 0 -2.945243</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL1"><static>true</static><pose>1.16444 12.18695 0.004 0 0 -2.945243</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL2"><static>true</static><pose>1.08856 11.71207 0.004 0 0 -2.814343</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL2"><static>true</static><pose>0.94712 12.12872 0.004 0 0 -2.814343</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL3"><static>true</static><pose>0.93387 11.64800 0.004 0 0 -2.683444</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL3"><static>true</static><pose>0.73926 12.04262 0.004 0 0 -2.683444</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL4"><static>true</static><pose>0.78887 11.56428 0.004 0 0 -2.552544</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL4"><static>true</static><pose>0.54442 11.93013 0.004 0 0 -2.552544</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL5"><static>true</static><pose>0.65604 11.46235 0.004 0 0 -2.421644</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL5"><static>true</static><pose>0.36593 11.79316 0.004 0 0 -2.421644</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL6"><static>true</static><pose>0.53765 11.34396 0.004 0 0 -2.290745</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL6"><static>true</static><pose>0.20684 11.63407 0.004 0 0 -2.290745</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL7"><static>true</static><pose>0.43572 11.21113 0.004 0 0 -2.159845</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL7"><static>true</static><pose>0.06987 11.45558 0.004 0 0 -2.159845</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL8"><static>true</static><pose>0.35200 11.06613 0.004 0 0 -2.028945</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL8"><static>true</static><pose>-0.04262 11.26074 0.004 0 0 -2.028945</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL9"><static>true</static><pose>0.28793 10.91144 0.004 0 0 -1.898046</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL9"><static>true</static><pose>-0.12872 11.05288 0.004 0 0 -1.898046</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL10"><static>true</static><pose>0.24459 10.74972 0.004 0 0 -1.767146</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL10"><static>true</static><pose>-0.18695 10.83556 0.004 0 0 -1.767146</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_li_TL11"><static>true</static><pose>0.22274 10.58372 0.004 0 0 -1.636246</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.17745 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_lo_TL11"><static>true</static><pose>-0.21632 10.61249 0.004 0 0 -1.636246</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.23674 0.04000 0.002</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="lka_spawn"><static>true</static><pose>4.50000 3.00000 0.05 0 0 0.000000</pose><link name="link">
+      <visual name="vis"><geometry><box><size>0.05000 0.44000 0.08</size></box></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 0.8 0 1</diffuse></material></visual></link></model>
+  </world>
+</sdf>
